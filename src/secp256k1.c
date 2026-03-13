@@ -347,6 +347,7 @@ int secp256k1_ec_pubkey_sort(const secp256k1_context* ctx, const secp256k1_pubke
 
     VERIFY_CHECK(ctx != NULL);
     ARG_CHECK(pubkeys != NULL);
+    ARG_CHECK(n_pubkeys <= SIZE_MAX / sizeof(*pubkeys));
     for (i = 0; i < n_pubkeys; i++) {
         ARG_CHECK(pubkeys[i] != NULL);
     }
